@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "./app-context";
 import { BrandMark, Button } from "./ui";
+import { WelcomeArt } from "./welcome-art";
 import { initials } from "../lib/format";
 import type { Role } from "../lib/types";
 
@@ -118,7 +119,9 @@ export function AuthScreen({ mode = "login" }: { mode?: AuthMode }) {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          <WelcomeArt className="mt-5" />
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <div className="auth-feature">
               <div className="text-lg text-lime">♙</div>
               <div className="mt-2 text-[10px] font-extrabold uppercase tracking-[0.08em] text-white">Patient controlled</div>
@@ -282,6 +285,12 @@ export function AuthScreen({ mode = "login" }: { mode?: AuthMode }) {
               </span>
               <Link className="auth-link" href={isLogin ? "/register" : "/login"}>
                 {isLogin ? "Create an account →" : "Sign in instead →"}
+              </Link>
+            </div>
+
+            <div className="mt-3 text-center">
+              <Link className="auth-link" href="/welcome">
+                ← Back to welcome page
               </Link>
             </div>
 

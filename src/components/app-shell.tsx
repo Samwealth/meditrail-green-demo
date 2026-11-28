@@ -166,6 +166,18 @@ export function AppShell() {
   const current = nav.find((item) => item.id === page) ?? nav[0];
   const activePage = pages[page] ?? pages[nav[0].id];
   const name = currentUser?.name ?? roleLabels[role];
+  const overviewPageId = nav[0].id;
+  const isOverview = page === overviewPageId;
+
+  function goToOverview() {
+    setPage(overviewPageId);
+    setNotificationsOpen(false);
+  }
+
+  function goToWelcome() {
+    setNotificationsOpen(false);
+    router.push("/welcome");
+  }
 
   async function switchRole(nextRole: Role) {
     if (nextRole === role) return;
@@ -249,9 +261,29 @@ export function AppShell() {
       <main className="main">
         <div className="topbar">
           <div className="crumb">
-            MediTrail <span className="sep">/</span> {workspaceLabels[role]} <span className="sep">/</span> <b>{current.label}</b>
+            <button className="crumb-btn" onClick={goToWelcome} title="Go to the welcome page" type="button">
+              MediTrail
+            </button>
+            <span className="sep">/</span>
+            <button className="crumb-btn" onClick={goToOverview} title={`Go to ${workspaceLabels[role]} overview`} type="button">
+              {workspaceLabels[role]}
+            </button>
+            <span className="sep">/</span>
+            <b>{current.label}</b>
           </div>
           <div className="top-actions">
+            <button
+              className={`iconbtn ${isOverview ? "is-muted" : ""}`}
+              aria-label={isOverview ? "Already on workspace overview" : "Back to workspace overview"}
+              title={isOverview ? "You are on the workspace overview" : `Back to ${workspaceLabels[role]} overview`}
+              onClick={goToOverview}
+              type="button"
+            >
+              ←
+            </button>
+            <button className="iconbtn" aria-label="Go to welcome page" title="Go to welcome page" onClick={goToWelcome} type="button">
+              ⌂
+            </button>
             <div className="network-chip">◇ SOLANA DEVNET · SIMULATED</div>
             <button
               className="iconbtn"

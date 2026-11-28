@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.log
+.DS_Store
+
+# local SQLite backend
+data/
+*.db-shm
+*.db-wal
+tsconfig.tsbuildinfo
+

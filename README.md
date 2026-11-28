@@ -137,6 +137,28 @@ MediTrail_Implementation_Starter/
 
 ---
 
+## Run the demo from GitHub with Codespaces
+
+From the GitHub repository, click **Code → Codespaces → Create codespace on main**. The included dev container uses Node.js 22 and runs `npm install` automatically.
+
+In the Codespace terminal, start the app:
+
+```bash
+npm run dev
+```
+
+GitHub forwards port `3000`. Click the forwarded port notification or open the **Ports** tab and open port `3000`, then go to `/login`.
+
+Primary demo login:
+
+```text
+joelmiracle96@gmail.com / demo1234
+```
+
+This is the easiest way to show the working demo from GitHub without installing Node.js on another computer. A GitHub account is required to create a Codespace.
+
+---
+
 ## Run it locally
 
 The app runs in **secure local demo mode** without Supabase credentials. Demo data is persisted in `data/meditrail.db` and survives restarts. Delete that file to reset the demo to its seeded state.

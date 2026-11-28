@@ -16,13 +16,21 @@ The visual prototype remains in `../MediTrail_Prototype.html`.
 
 **[Open the live demo](https://meditrail-green-demo.onrender.com)**
 
-The deployed demo is hosted on Render's free plan. Open the link, then sign in at `/login` with:
+Or start from the **[welcome page](https://meditrail-green-demo.onrender.com/welcome)**, which includes the illustration, navigation shortcuts and the full demo login list.
 
-```text
-joelmiracle96@gmail.com / demo1234
-```
+The deployed demo is hosted on Render's free plan. The free instance spins down after inactivity, so the first request may take about 50 seconds to wake up. Demo data is seeded on startup and resets when the instance restarts. This remains a demo only: no real patient records, live blockchain transactions, or clinical verification.
 
-The free instance spins down after inactivity, so the first request may take about 50 seconds to wake up. Demo data is seeded on startup and resets when the instance restarts. This remains a demo only: no real patient records, live blockchain transactions, or clinical verification.
+### Demo logins
+
+All seeded accounts use password `demo1234`.
+
+| Email | Role |
+| --- | --- |
+| `joelmiracle96@gmail.com` | Patient · can preview all four workspaces |
+| `david.demo@example.ng` | Patient |
+| `amara.demo@example.ng` | Provider |
+| `ops.demo@healthfirst.ng` | Hospital / Lab |
+| `admin.demo@meditrail.ng` | Admin |
 
 ---
 

@@ -80,6 +80,23 @@ export function requireSession(session: Session | null): Session {
   return session;
 }
 
+export function requestOrigin(request: Request): URL {
+  const fallback = new URL(request.url);
+  if (process.env.MEDITRAIL_TRUST_PROXY !== "1") return fallback;
+
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  if (!forwardedHost) return fallback;
+
+  const forwardedProto = request.headers
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim()
+    .replace(/:$/, "");
+  const protocol = forwardedProto === "http" || forwardedProto === "https" ? forwardedProto : fallback.protocol.replace(":", "");
+
+  return new URL(`${protocol}://${forwardedHost}`);
+}
+
 export function assertTrustedMutation(request: Request) {
   if (request.headers.get("x-meditrail-client") !== "1") {
     throw new HttpError(403, "Rejected: missing client request header.");
@@ -98,7 +115,7 @@ export function assertTrustedMutation(request: Request) {
   let expected: URL;
   let received: URL;
   try {
-    expected = new URL(request.url);
+    expected = requestOrigin(request);
     received = new URL(origin);
   } catch {
     throw new HttpError(403, "Invalid request origin.");

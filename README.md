@@ -12,6 +12,20 @@ The visual prototype remains in `../MediTrail_Prototype.html`.
 
 ---
 
+## Live demo
+
+**[Open the live demo](https://meditrail-green-demo.onrender.com)**
+
+The deployed demo is hosted on Render's free plan. Open the link, then sign in at `/login` with:
+
+```text
+joelmiracle96@gmail.com / demo1234
+```
+
+The free instance spins down after inactivity, so the first request may take about 50 seconds to wake up. Demo data is seeded on startup and resets when the instance restarts. This remains a demo only: no real patient records, live blockchain transactions, or clinical verification.
+
+---
+
 ## Included roles and workflows
 
 ### Patient workspace
